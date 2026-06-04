@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DINUS — Toko Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0f0d0b;
+    --cream: #f5f0e8;
+    --warm: #ede7d9;
+    --accent: #0051ff;
+    --accent2: #4ba1e8;
+    --muted: #6b6560;
+    --border: #d4cec4;
+    --card-bg: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5vw;
+    height: 64px;
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-cart {
+    position: relative;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+  }
+
+  .nav-cart:hover { background: var(--accent); transform: scale(1.02); }
+
+  .cart-badge {
+    position: absolute;
+    top: -5px; right: -5px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 18px; height: 18px;
+    font-size: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+
+  /* HERO */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 92vh;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    padding: 7vw 5vw 7vw 8vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent2);
+    color: #5a3c00;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 500;
+    width: fit-content;
+    animation: fadeSlide 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: #8a5c00;
+    border-radius: 50%;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(42px, 5.5vw, 76px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    color: var(--ink);
+    animation: fadeSlide 0.6s 0.1s ease both;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero-title em::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--accent);
+    opacity: 0.3;
+    border-radius: 2px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 420px;
+    animation: fadeSlide 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    animation: fadeSlide 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 13px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+
+  .btn-outline:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    padding-top: 8px;
+    animation: fadeSlide 0.6s 0.4s ease both;
+  }
+
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .hero-right {
+    background: var(--warm);
+    position: relative;
+    overflow: hidden;
+    animation: fadeIn 0.8s 0.2s ease both;
+  }
+
+  .hero-img-grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+
+  .hero-img-cell {
+    background: var(--warm);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero-img-cell:nth-child(1) { grid-row: 1 / 3; }
+
+  .product-visual {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    transition: transform 0.4s ease;
+  }
+
+  .hero-img-cell:hover .product-visual { transform: scale(1.06); }
+
+  .hero-img-cell:nth-child(1) .product-visual { font-size: 110px; background: #e8ddd0; }
+  .hero-img-cell:nth-child(2) .product-visual { font-size: 64px; background: #ddd5c8; }
+  .hero-img-cell:nth-child(3) .product-visual { font-size: 64px; background: #e2d8cc; }
+
+  .price-bubble {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    pointer-events: none;
+  }
+
+  /* MARQUEE */
+  .marquee-bar {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 22s linear infinite;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 28px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .marquee-item::after {
+    content: '✦';
+    color: var(--accent2);
+    font-size: 10px;
+  }
+
+  /* SECTION HEADER */
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 8vw;
+    margin-bottom: 48px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .section-title span { color: var(--accent); }
+
+  .see-all {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+    margin-bottom: 4px;
+  }
+
+  .see-all:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* PRODUCTS */
+  .products-section {
+    padding: 80px 0 60px;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 8vw;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+  }
+
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(15,13,11,0.12);
+  }
+
+  .product-img {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    background: var(--warm);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .product-card:nth-child(2) .product-img { background: #dde8e0; }
+  .product-card:nth-child(3) .product-img { background: #e8dde0; }
+  .product-card:nth-child(4) .product-img { background: #e8e4dd; }
+
+  .product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .wishlist-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px; height: 32px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    transition: transform 0.2s;
+  }
+
+  .wishlist-btn:hover { transform: scale(1.15); }
+
+  .product-info {
+    padding: 16px 18px 20px;
+  }
+
+  .product-cat {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 6px;
+  }
+
+  .product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .stars { color: var(--accent2); font-size: 12px; letter-spacing: 1px; }
+  .rating-count { font-size: 12px; color: var(--muted); }
+
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .product-price-old {
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-left: 6px;
+    font-weight: 400;
+  }
+
+  .add-btn {
+    width: 36px; height: 36px;
+    background: var(--ink);
+    color: var(--cream);
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+    line-height: 1;
+  }
+
+  .add-btn:hover { background: var(--accent); transform: rotate(90deg); }
+
+  /* CATEGORIES */
+  .categories-section {
+    padding: 60px 0;
+    background: var(--warm);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    padding: 0 8vw;
+  }
+
+  .cat-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 16px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s, background 0.25s, border-color 0.25s;
+  }
+
+  .cat-card:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    transform: translateY(-4px);
+  }
+
+  .cat-card:hover .cat-icon { transform: scale(1.15); }
+  .cat-card:hover .cat-name { color: var(--cream); }
+  .cat-card:hover .cat-count { color: #a0998f; }
+
+  .cat-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+    display: block;
+    transition: transform 0.25s;
+  }
+
+  .cat-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    transition: color 0.25s;
+  }
+
+  .cat-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    transition: color 0.25s;
+  }
+
+  /* PROMO BANNER */
+  .promo-section {
+    padding: 60px 8vw;
+  }
+
+  .promo-banner {
+    background: var(--ink);
+    border-radius: 24px;
+    padding: 60px 64px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 40px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .promo-banner::before {
+    content: '';
+    position: absolute;
+    right: -80px; top: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 60px solid rgba(196, 71, 42, 0.15);
+  }
+
+  .promo-banner::after {
+    content: '';
+    position: absolute;
+    right: 80px; bottom: -120px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 40px solid rgba(232, 184, 75, 0.12);
+  }
+
+  .promo-text { position: relative; z-index: 1; }
+
+  .promo-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  .promo-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 800;
+    color: var(--cream);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .promo-title span { color: var(--accent); }
+
+  .promo-desc {
+    font-size: 15px;
+    color: #a09990;
+    max-width: 380px;
+    line-height: 1.6;
+  }
+
+  .promo-cta {
+    position: relative; z-index: 1;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 36px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+    white-space: nowrap;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-accent:hover { transform: scale(1.04); opacity: 0.92; }
+
+  /* FEATURES */
+  .features-section {
+    padding: 60px 8vw 80px;
+    background: var(--warm);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: transform 0.25s;
+  }
+
+  .feature-card:hover { transform: translateY(-4px); }
+
+  .feature-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .feature-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .feature-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 64px 8vw 32px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand {}
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 26px;
+    color: var(--cream);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  .footer-tagline {
+    font-size: 14px;
+    color: #8a837a;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    max-width: 240px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 10px;
+  }
+
+  .social-btn {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+
+  .social-btn:hover { background: var(--accent); }
+
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    font-size: 14px;
+    color: #8a837a;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    padding-top: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copyright {
+    font-size: 13px;
+    color: #5e5a56;
+  }
+
+  .footer-copy-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-copy-links a {
+    font-size: 13px;
+    color: #5e5a56;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-copy-links a:hover { color: var(--cream); }
+
+  /* ANIMATIONS */
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">DI<span>NUS</span></a>
+  <ul class="nav-links">
+    <li><a href="#">Beranda</a></li>
+    <li><a href="#">Koleksi</a></li>
+    <li><a href="#">Promo</a></li>
+    <li><a href="#">Tentang</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="nav-cart">
+      🛒 Keranjang
+      <span class="cart-badge">3</span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Koleksi Terbaru 2026</div>
+    <h1 class="hero-title">
+      Temukan<br>Style<br><em>Kerenmu</em>
+    </h1>
+    <p class="hero-desc">
+      Tugas IMK Desain Website - Jeven Jestian A11.2025.16189
+    </p>
+    <div class="hero-actions">
+      <a href="#products" class="btn-primary">Belanja Sekarang</a>
+      <a href="#" class="btn-outline">Lihat Promo →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">Produk Tersedia</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Kepuasan Pembeli</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">Fast</div>
+        <div class="stat-label">Pengiriman 2 Hari</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-grid">
+      <div class="hero-img-cell">
+        <div class="product-visual">👟</div>
+        <div class="price-bubble">Rp 450.000</div>
+      </div>
+      <div class="hero-img-cell">
+        <div class="product-visual">👜</div>
+        <div class="price-bubble">Rp 320.000</div>
+      </div>
+      <div class="hero-img-cell">
+        <div class="product-visual">🎧</div>
+        <div class="price-bubble">Rp 780.000</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">Gratis Ongkir</span>
+    <span class="marquee-item">Flash Sale Setiap Jumat</span>
+    <span class="marquee-item">Garansi 30 Hari</span>
+    <span class="marquee-item">Produk Original 100%</span>
+    <span class="marquee-item">Bayar di Tempat</span>
+    <span class="marquee-item">Promo Member Baru</span>
+    <span class="marquee-item">Gratis Ongkir</span>
+    <span class="marquee-item">Flash Sale Setiap Jumat</span>
+    <span class="marquee-item">Garansi 30 Hari</span>
+    <span class="marquee-item">Produk Original 100%</span>
+    <span class="marquee-item">Bayar di Tempat</span>
+    <span class="marquee-item">Promo Member Baru</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-section">
+  <div class="section-header">
+    <h2 class="section-title">Jelajahi<br><span>Kategori</span></h2>
+    <a href="#" class="see-all">Semua kategori →</a>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card">
+      <span class="cat-icon">👗</span>
+      <div class="cat-name">Fashion</div>
+      <div class="cat-count">2.400 produk</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">📱</span>
+      <div class="cat-name">Elektronik</div>
+      <div class="cat-count">1.800 produk</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🏡</span>
+      <div class="cat-name">Rumah Tangga</div>
+      <div class="cat-count">3.200 produk</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">💄</span>
+      <div class="cat-name">Kecantikan</div>
+      <div class="cat-count">980 produk</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">⚽</span>
+      <div class="cat-name">Olahraga</div>
+      <div class="cat-count">1.100 produk</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2 class="section-title">Produk<br><span>Terlaris</span></h2>
+    <a href="#" class="see-all">Lihat semua →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img">
+        👟
+        <span class="product-badge">−30%</span>
+        <button class="wishlist-btn">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Sneakers</div>
+        <div class="product-name">Sepatu Running Lite Pro</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-count">(428)</span>
+        </div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price">Rp 450.000</span>
+            <span class="product-price-old">Rp 640.000</span>
+          </div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        🎧
+        <button class="wishlist-btn">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Elektronik</div>
+        <div class="product-name">Headphone Wireless Noise-Cancel</div>
+        <div class="product-rating">
+          <span class="stars">★★★★☆</span>
+          <span class="rating-count">(312)</span>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">Rp 780.000</span></div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        👜
+        <span class="product-badge">Baru</span>
+        <button class="wishlist-btn">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Fashion</div>
+        <div class="product-name">Tas Tote Canvas Premium</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-count">(197)</span>
+        </div>
+        <div class="product-footer">
+          <div><span class="product-price">Rp 320.000</span></div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-img">
+        ⌚
+        <span class="product-badge">−20%</span>
+        <button class="wishlist-btn">🤍</button>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">Aksesoris</div>
+        <div class="product-name">Smartwatch Olahraga Pro</div>
+        <div class="product-rating">
+          <span class="stars">★★★★☆</span>
+          <span class="rating-count">(564)</span>
+        </div>
+        <div class="product-footer">
+          <div>
+            <span class="product-price">Rp 1.200.000</span>
+            <span class="product-price-old">Rp 1.500.000</span>
+          </div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-section">
+  <div class="promo-banner">
+    <div class="promo-text">
+      <div class="promo-eyebrow">✦ Penawaran Spesial</div>
+      <h2 class="promo-title">Hemat hingga<br><span>50% OFF</span><br>Weekend Ini</h2>
+      <p class="promo-desc">Jangan lewatkan flash sale akhir pekan. Ribuan produk dengan diskon besar menunggumu setiap Sabtu dan Minggu.</p>
+    </div>
+    <div class="promo-cta">
+      <a href="#" class="btn-accent">Klaim Promo →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">🚀</span>
+      <div class="feature-title">Pengiriman Cepat</div>
+      <div class="feature-desc">Estimasi 1–2 hari kerja ke seluruh Indonesia. Gratis ongkir untuk pembelian di atas Rp 150.000.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🛡️</span>
+      <div class="feature-title">Produk Terjamin</div>
+      <div class="feature-desc">Semua produk telah melalui seleksi ketat dan dijamin 100% original dari brand resmi.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🔄</span>
+      <div class="feature-title">Retur Mudah</div>
+      <div class="feature-desc">Tidak puas? Kembalikan dalam 30 hari dan dapatkan refund penuh tanpa pertanyaan rumit.</div>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💬</span>
+      <div class="feature-title">CS 24/7</div>
+      <div class="feature-desc">Tim kami siap membantu kapan saja via chat, email, atau telepon setiap hari tanpa hari libur.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-logo">DI<span>NUS</span></span>
+      <p class="footer-tagline">Toko online dari berbagai mahasiswa yang menjual produk pribadi.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">tw</a>
+        <a href="#" class="social-btn">fb</a>
+        <a href="#" class="social-btn">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Toko</h4>
+      <ul class="footer-links">
+        <li><a href="#">Semua Produk</a></li>
+        <li><a href="#">Flash Sale</a></li>
+        <li><a href="#">Produk Baru</a></li>
+        <li><a href="#">Best Seller</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bantuan</h4>
+      <ul class="footer-links">
+        <li><a href="#">Cara Berbelanja</a></li>
+        <li><a href="#">Pengiriman</a></li>
+        <li><a href="#">Pengembalian</a></li>
+        <li><a href="#">Hubungi Kami</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Perusahaan</h4>
+      <ul class="footer-links">
+        <li><a href="#">Tentang Kami</a></li>
+        <li><a href="#">Karir</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copyright">© 2026 DINUS. Bukan website publik, hanya tugas IMK.</p>
+    <div class="footer-copy-links">
+      <a href="#">Kebijakan Privasi</a>
+      <a href="#">Syarat & Ketentuan</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
